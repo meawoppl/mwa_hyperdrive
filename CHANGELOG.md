@@ -13,6 +13,10 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 - Hyperdrive does not correct the digital gains (when it reads raw MWA data) if
   the correlator already did. Note: the MWAX correlator does not yet have this
   feature. This change makes Hyperdrive ready for it. Fixes #119.
+- A `fitsio-pure` feature (off by default) that reads and writes FITS files
+  (metafits, gpubox, uvfits, mwaf, calibration solutions, FITS source lists)
+  with the pure-Rust fitsio-pure crate instead of cfitsio, here and in Birli,
+  Marlu and mwalib.
 
 ### Changed
 

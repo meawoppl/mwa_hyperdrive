@@ -880,6 +880,8 @@ fn test_autos_only_uvfits_skips_baseline_convention_check() {
 }
 
 #[test]
+// fitsio-pure's fitsio-compatible API can't delete table columns.
+#[cfg(not(feature = "fitsio-pure"))]
 fn test_uvfits_without_feed_angles() {
     let output = NamedTempFile::new().expect("Couldn't create temporary file");
     let vis_ctx = VisContext {

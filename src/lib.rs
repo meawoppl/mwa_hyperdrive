@@ -8,6 +8,9 @@
 //! <https://mwatelescope.github.io/mwa_hyperdrive/index.html>
 
 // TODO: #![warn(clippy::too_many_lines)]
+// fitsio-pure's fitsio-compatible API reads through `&FitsFile` where the
+// fitsio crate takes `&mut FitsFile`; the code passes `&mut` for both.
+#![cfg_attr(feature = "fitsio-pure", allow(clippy::unnecessary_mut_passed))]
 
 mod averaging;
 mod beam;
@@ -31,6 +34,13 @@ mod gpu;
 
 #[cfg(test)]
 mod tests;
+
+// The fitsio API hyperdrive's FITS code is written against: the `fitsio` crate
+// (cfitsio), or fitsio-pure's fitsio-compatible API with "fitsio-pure".
+#[cfg(not(feature = "fitsio-pure"))]
+pub(crate) use ::fitsio;
+#[cfg(feature = "fitsio-pure")]
+pub(crate) use fitsio_pure::compat as fitsio;
 
 use crossbeam_utils::atomic::AtomicCell;
 lazy_static::lazy_static! {
